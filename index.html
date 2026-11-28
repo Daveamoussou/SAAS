@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E7B5C">
+<title>Mon commerce</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="bandeau" class="bandeau" role="status" hidden>Hors connexion : tu peux continuer à vendre, tout sera envoyé au retour du réseau.</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<!-- ============ ÉCRAN : inscription / connexion ============ -->
+<section id="ecran-auth" class="auth" hidden>
+  <div class="logo" id="logo" aria-hidden="true">M</div>
+  <p class="marque" id="marque"></p>
+  <h1 id="auth-titre"></h1>
+  <p class="sous-titre" id="auth-sous-titre"></p>
+
+  <div class="onglets">
+    <button type="button" id="onglet-inscription" aria-pressed="true">Créer un compte</button>
+    <button type="button" id="onglet-connexion" aria-pressed="false">Se connecter</button>
+  </div>
+
+  <form id="form-auth" novalidate>
+    <div class="champ" id="champ-boutique">
+      <label for="boutique">Nom de la boutique</label>
+      <input id="boutique" type="text" autocomplete="organization" placeholder="Ex. Chez Mama Afi">
+    </div>
+    <div class="champ">
+      <label for="tel">Numéro de téléphone</label>
+      <input id="tel" type="tel" inputmode="tel" autocomplete="username" placeholder="01 97 00 00 00">
+    </div>
+    <div class="champ">
+      <label for="mdp">Mot de passe</label>
+      <input id="mdp" type="password" autocomplete="new-password" placeholder="6 caractères minimum">
+    </div>
+
+    <p id="auth-erreur" class="erreur" role="alert" hidden></p>
+
+    <button type="submit" id="auth-bouton" class="btn">Créer mon compte</button>
+    <p class="note" id="auth-note">Plan gratuit pour commencer : 30 produits et 20 clients à crédit.</p>
+  </form>
+</section>
+
+<!-- ============ ÉCRAN : application ============ -->
+<section id="ecran-app" class="app" hidden>
+  <header class="entete">
+    <div>
+      <h1 id="nom-boutique">Ma boutique</h1>
+      <span id="date-jour" class="date"></span>
+    </div>
+    <button type="button" id="btn-deconnexion" class="btn-discret">Déconnexion</button>
+  </header>
+
+  <div id="sync" class="sync" role="status" hidden></div>
+
+  <main id="vue" tabindex="-1"></main>
+
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="#/accueil" data-route="accueil">Accueil</a>
+    <a href="#/vente" data-route="vente">Vente</a>
+    <a href="#/stock" data-route="stock">Stock</a>
+    <a href="#/clients" data-route="clients">Clients</a>
+  </nav>
+</section>
+
+<!-- ============ FENÊTRE : produit ============ -->
+<dialog id="dlg-produit" aria-labelledby="dlg-produit-titre">
+  <form id="form-produit" novalidate>
+    <h2 id="dlg-produit-titre">Nouveau produit</h2>
+
+    <div class="photo-champ">
+      <div id="produit-apercu"></div>
+      <label class="btn-discret" for="produit-photo">Photo du produit</label>
+      <input id="produit-photo" class="sr-seul" type="file" accept="image/*">
+    </div>
+
+    <div class="champ">
+      <label for="produit-nom">Nom du produit</label>
+      <input id="produit-nom" type="text" autocomplete="off" placeholder="Ex. Glace vanille">
+    </div>
+    <div class="champ">
+      <label for="produit-prix">Prix de vente (FCFA)</label>
+      <input id="produit-prix" type="number" inputmode="numeric" min="0" step="1" placeholder="500">
+    </div>
+    <div class="champ">
+      <label for="produit-qte">Quantité en stock</label>
+      <input id="produit-qte" type="number" inputmode="numeric" min="0" step="1" placeholder="24">
+    </div>
+    <div class="champ">
+      <label for="produit-seuil">Alerte quand il en reste</label>
+      <input id="produit-seuil" type="number" inputmode="numeric" min="0" step="1" placeholder="5">
+    </div>
+
+    <p id="produit-erreur" class="erreur" role="alert" hidden></p>
+
+    <div class="actions">
+      <button type="button" id="produit-annuler" class="btn-discret">Annuler</button>
+      <button type="submit" id="produit-valider" class="btn-petit">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ FENÊTRE : nouveau client ============ -->
+<dialog id="dlg-client" aria-labelledby="dlg-client-titre">
+  <form id="form-client" novalidate>
+    <h2 id="dlg-client-titre">Nouveau client</h2>
+    <div class="champ">
+      <label for="client-nom">Nom</label>
+      <input id="client-nom" type="text" autocomplete="off" placeholder="Ex. Kossi Adjovi">
+    </div>
+    <div class="champ">
+      <label for="client-tel">Téléphone (pour la relance WhatsApp)</label>
+      <input id="client-tel" type="tel" inputmode="tel" autocomplete="off" placeholder="01 97 00 00 00">
+    </div>
+    <p id="client-erreur" class="erreur" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" id="client-annuler" class="btn-discret">Annuler</button>
+      <button type="submit" id="client-valider" class="btn-petit">Ajouter</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ============ MODÈLES D'ÉCRANS (copiés dans <main>) ============ -->
+<template id="vue-accueil">
+  <h2 class="titre-vue">Aujourd'hui</h2>
+  <div class="cartes">
+    <div class="carte carte-vert">
+      <span>Ventes du jour</span>
+      <strong data-champ="ventes_du_jour">–</strong>
+    </div>
+    <div class="carte carte-ambre">
+      <span>Crédits en cours</span>
+      <strong data-champ="credits_en_cours">–</strong>
+      <small data-champ="clients_endettes"></small>
+    </div>
+  </div>
+  <div class="ligne-info">
+    <span>Produits en stock faible</span>
+    <strong data-champ="produits_stock_faible">–</strong>
+  </div>
+  <p id="maj" class="note"></p>
+  <p id="vue-message" class="erreur" role="alert" hidden></p>
+</template>
+
+<template id="vue-clients">
+  <h2 class="titre-vue">Clients</h2>
+  <p class="bientot">Cet écran arrive à l'étape suivante : liste des clients, dettes, remboursements et relance WhatsApp.</p>
+</template>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="outils.js"></script>
+<script src="local.js"></script>
+<script src="donnees.js"></script>
+<script src="stock.js"></script>
+<script src="vente.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
