@@ -24,8 +24,8 @@ window.APP_CONFIG = {
   RETIRER_ZERO_INITIAL: false,
 
   // ---------- Abonnement Pro (écran « Compte ») ----------
-  PRIX_PRO: 2000,                 // prix par mois en FCFA : à ajuster
-  NUMERO_PAIEMENT: "",            // ton numéro Mobile Money (MTN / Moov), ex. "0197000000"
-  NOM_BENEFICIAIRE: "",           // nom affiché sur le compte Mobile Money
-  WHATSAPP_ADMIN: ""              // ton numéro WhatsApp pour recevoir les « J'ai payé » (souvent le même)
+  PRIX_PRO: 3000,                 // prix par mois en FCFA : à ajuster
+  NUMERO_PAIEMENT: "2290191102578",            // ton numéro Mobile Money (MTN / Moov), ex. "0197000000"
+  NOM_BENEFICIAIRE: "AMOUSSOU_EMMANUEL",           // nom affiché sur le compte Mobile Money
+  WHATSAPP_ADMIN: "2290191102578"              // ton numéro WhatsApp pour recevoir les « J'ai payé » (souvent le même)
 };
