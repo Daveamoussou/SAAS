@@ -1,0 +1,36 @@
+MISE À JOUR : ÉTAPE 3 (écran Clients : dettes, remboursements, WhatsApp)
+
+AUCUN NOUVEAU SQL À EXÉCUTER.
+
+1. Remplace TOUS les fichiers de ton site sur Render par ceux de ce zip.
+   (config.js est déjà rempli pour ton projet Supabase.)
+
+2. Ouvre l'appli et recharge la page une fois (ou ferme et rouvre-la).
+   Le premier chargement après la mise à jour peut prendre quelques secondes.
+
+NOUVEAUTÉS
+ - Clients : liste (avec dette / tous), total dû, recherche, ajout de client
+ - Fiche client : solde dû, historique des crédits et remboursements
+ - Remboursement partiel ou total, même sans réseau
+ - Relance WhatsApp avec message prêt à envoyer
+ - Modification du nom et du numéro d'un client
+
+RELANCE WHATSAPP : réglages dans config.js
+ - INDICATIF_PAYS : 229 (Bénin)
+ - RETIRER_ZERO_INITIAL : false (les numéros béninois gardent leur 01)
+
+FICHIERS
+ - clients.js    écran Clients
+ - clientdlg.js  fenêtre "Nouveau client / Modifier le client"
+ - (les autres fichiers sont mis à jour)
+
+Quand tu modifies un fichier, change VERSION dans sw.js (v3 -> v4).
+
+
+ÉTAPE 4 : abonnements
+1. Supabase > SQL Editor : colle et exécute etape4.sql (une seule fois, sans danger si relancé).
+2. Remplace TOUS les fichiers sur Render par ceux de ce dossier (nouveau fichier : compte.js).
+3. Dans config.js, remplis PRIX_PRO, NUMERO_PAIEMENT, NOM_BENEFICIAIRE, WHATSAPP_ADMIN.
+4. Pour activer un client qui a payé, dans le SQL Editor :
+   select * from activer_abonnement('0197123456', 'pro', 1);
+   (numéro de la boutique, plan, nombre de mois ; relancer = prolonge)
